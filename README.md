@@ -25,3 +25,11 @@
 ## 開発メモ
 - 依存なし。静的ホスティングでも動作します。
 - コードはシンプルさ優先です。
+
+## Contributing
+- Issue や Pull Request は歓迎です。
+- PR の基本フロー:
+  1. ブランチ作成: `git checkout -b feat/short-desc`
+  2. 変更コミット: `git commit -m "feat: short description"`
+  3. リモートへpush: `git push -u origin feat/short-desc`
+  4. GitHubでPull Requestを作成
