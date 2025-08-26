@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<title>PayPay風ミニアプリ</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+	<header class="app-header">
+		<div class="brand">PayPay風</div>
+		<div class="user" id="userName"></div>
+	</header>
+
+	<main class="container">
+		<section class="balance-card">
+			<div class="label">残高</div>
+			<div class="amount" id="balance">¥0</div>
+			<div class="sub" id="userId"></div>
+		</section>
+
+		<section class="actions">
+			<button class="action" id="btnSend">送金</button>
+			<button class="action" id="btnPay">コード支払い</button>
+			<button class="action" id="btnReceive">受け取りコード</button>
+		</section>
+
+		<section class="panel" id="panelSend" hidden>
+			<h2>送金</h2>
+			<label class="field">
+				<span>相手のユーザーID</span>
+				<input id="sendTo" placeholder="user_...">
+			</label>
+			<label class="field">
+				<span>金額 (¥)</span>
+				<input id="sendAmount" type="number" min="1" step="1">
+			</label>
+			<button class="primary" id="doSend">送金する</button>
+		</section>
+
+		<section class="panel" id="panelPay" hidden>
+			<h2>コード支払い</h2>
+			<label class="field">
+				<span>店舗コードまたは請求コード</span>
+				<input id="payCode" placeholder="PAY-...">
+			</label>
+			<label class="field">
+				<span>金額 (¥)</span>
+				<input id="payAmount" type="number" min="1" step="1">
+			</label>
+			<button class="primary" id="doPay">支払う</button>
+		</section>
+
+		<section class="panel" id="panelReceive" hidden>
+			<h2>受け取りコード</h2>
+			<label class="field">
+				<span>請求金額 (¥)</span>
+				<input id="receiveAmount" type="number" min="1" step="1">
+			</label>
+			<button class="primary" id="genCode">コードを生成</button>
+			<div class="qr" id="qrArea" hidden>
+				<div class="qr-code" id="qrCode"></div>
+				<div class="qr-hint">このコードを相手に共有してください</div>
+			</div>
+		</section>
+
+		<section class="history">
+			<h2>履歴</h2>
+			<div id="historyList" class="history-list"></div>
+		</section>
+	</main>
+
+	<div class="pin-modal" id="pinModal" hidden>
+		<div class="pin-dialog">
+			<div class="pin-title">PIN を入力</div>
+			<input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="****">
+			<div class="pin-actions">
+				<button id="pinCancel">キャンセル</button>
+				<button class="primary" id="pinOk">OK</button>
+			</div>
+		</div>
+	</div>
+
+	<footer class="app-footer">学習用デモアプリ・実際の決済用途不可</footer>
+
+	<script src="src/app.js" defer></script>
+</body>
+</html>
